@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberNeon Brick Breaker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header HUD -->
+        <header class="hud">
+            <div class="hud-item">
+                <span class="hud-label">SCORE</span>
+                <span id="score-val" class="hud-value">00000</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">HIGH SCORE</span>
+                <span id="high-score-val" class="hud-value">00000</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">STAGE</span>
+                <span id="stage-val" class="hud-value">1</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">LIVES</span>
+                <div id="lives-container" class="lives-icons"></div>
+            </div>
+            <div class="hud-controls">
+                <button id="sound-btn" class="icon-btn" title="Toggle Sound">🔊</button>
+                <button id="pause-btn" class="icon-btn" title="Pause Game">⏸</button>
+            </div>
+        </header>
+
+        <!-- Canvas Container -->
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="combo-display" class="combo-pop hidden">2x COMBO!</div>
+
+            <!-- Start Screen Overlay -->
+            <div id="start-overlay" class="modal-overlay">
+                <div class="modal-card">
+                    <h1 class="game-title">CYBER<span class="highlight">NEON</span></h1>
+                    <p class="subtitle">BRICK BREAKER</p>
+                    <div class="instructions">
+                        <p>🎮 <strong>操作方法:</strong></p>
+                        <ul>
+                            <li>マウス移動 または 🔑 <strong>[←] [→] / [A] [D]</strong> でパドル操作</li>
+                            <li><strong>[SPACE] / マウスクリック</strong> でボール発射 & レーザー射撃</li>
+                        </ul>
+                        <div class="powerup-legend">
+                            <span class="badge p-multi">⚡ Multi Ball</span>
+                            <span class="badge p-wide">↔️ Wide Paddle</span>
+                            <span class="badge p-laser">🔫 Laser Cannon</span>
+                            <span class="badge p-shield">🛡️ Floor Shield</span>
+                        </div>
+                    </div>
+                    <button id="start-btn" class="cyber-btn">START GAME</button>
+                </div>
+            </div>
+
+            <!-- Pause Screen Overlay -->
+            <div id="pause-overlay" class="modal-overlay hidden">
+                <div class="modal-card">
+                    <h2>PAUSED</h2>
+                    <p>ゲーム一時停止中</p>
+                    <button id="resume-btn" class="cyber-btn">RESUME</button>
+                </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div id="gameover-overlay" class="modal-overlay hidden">
+                <div class="modal-card">
+                    <h2 class="danger-title">GAME OVER</h2>
+                    <div class="final-stats">
+                        <p>FINAL SCORE: <span id="final-score" class="stat-highlight">0</span></p>
+                        <p id="new-highscore-msg" class="new-record hidden">🎉 NEW HIGH SCORE! 🎉</p>
+                    </div>
+                    <button id="restart-btn" class="cyber-btn">PLAY AGAIN</button>
+                </div>
+            </div>
+
+            <!-- Stage Complete Overlay -->
+            <div id="stage-overlay" class="modal-overlay hidden">
+                <div class="modal-card">
+                    <h2 class="success-title">STAGE CLEAR!</h2>
+                    <p>STAGE <span id="cleared-stage">1</span> CLEARED!</p>
+                    <button id="next-stage-btn" class="cyber-btn">NEXT STAGE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
